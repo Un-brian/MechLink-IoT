@@ -1,0 +1,70 @@
+### Pruebas de diagnóstico para identificar el error 500
+### Usar estos endpoints para identificar dónde está el problema
+
+### 1. Test básico - Verificar que la aplicación funciona
+GET http://localhost:8081/api/test
+
+### 2. Registro simple - Probar con datos mínimos
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test1",
+    "correo": "test1@example.com",
+    "contrasena": "password123"
+}
+
+### 3. Registro sin contraseña - Debe dar error 400
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test2",
+    "correo": "test2@example.com"
+}
+
+### 4. Registro sin usuario - Debe dar error 400
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "correo": "test3@example.com",
+    "contrasena": "password123"
+}
+
+### 5. Registro sin correo - Debe dar error 400
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test4",
+    "contrasena": "password123"
+}
+
+### 6. Registro con datos vacíos - Debe dar error 400
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "",
+    "correo": "",
+    "contrasena": ""
+}
+
+### 7. Registro con JSON malformado - Debe dar error 400
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test5",
+    "correo": "test5@example.com",
+    "contrasena": "password123"
+}
+
+### ===== INSTRUCCIONES =====
+### 
+### 1. Primero ejecuta el GET /api/test para verificar que la aplicación funciona
+### 2. Luego ejecuta el POST de registro simple
+### 3. Revisa los logs de la aplicación en la consola para ver los mensajes de debug
+### 4. Los logs te dirán exactamente dónde está fallando el proceso
+

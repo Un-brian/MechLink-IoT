@@ -1,0 +1,123 @@
+### Archivo de prueba para LOGIN y REGISTRO de usuarios
+### Sistema completo de autenticación
+
+### ===== REGISTRO DE USUARIOS =====
+
+### 1. Registrar usuario administrador
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "correo": "admin@mechtools.com",
+    "contrasena": "admin123"
+}
+
+### 2. Registrar usuario técnico
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "tecnico01",
+    "correo": "tecnico@mechtools.com",
+    "contrasena": "tec2024!"
+}
+
+### 3. Registrar usuario de prueba
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test_user",
+    "correo": "test@example.com",
+    "contrasena": "testpass"
+}
+
+### ===== LOGIN DE USUARIOS =====
+
+### 4. Login con nombre de usuario (correcto)
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "admin123"
+}
+
+### 5. Login con correo electrónico (correcto)
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "admin@mechtools.com",
+    "contrasena": "admin123"
+}
+
+### 6. Login con credenciales incorrectas
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "password_incorrecta"
+}
+
+### 7. Login con usuario inexistente
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "usuario_inexistente",
+    "contrasena": "cualquier_password"
+}
+
+### 8. Login sin contraseña (error de validación)
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "admin"
+}
+
+### 9. Login sin usuario (error de validación)
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "contrasena": "admin123"
+}
+
+### 10. Login con técnico
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "tecnico01",
+    "contrasena": "tec2024!"
+}
+
+### ===== RESPUESTAS ESPERADAS =====
+###
+### LOGIN EXITOSO (200 OK):
+### {
+###   "success": true,
+###   "message": "Login exitoso",
+###   "usuario": {
+###     "id": 1,
+###     "usuario": "admin",
+###     "correo": "admin@mechtools.com",
+###     "contrasena": "admin123"
+###   }
+### }
+###
+### LOGIN FALLIDO (401 Unauthorized):
+### {
+###   "success": false,
+###   "message": "Credenciales incorrectas"
+### }
+###
+### ERROR DE VALIDACIÓN (400 Bad Request):
+### {
+###   "success": false,
+###   "message": "Usuario y contraseña son requeridos"
+### }

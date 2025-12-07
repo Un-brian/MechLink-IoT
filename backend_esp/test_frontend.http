@@ -1,0 +1,43 @@
+### Pruebas del Frontend IoT
+### Puerto: 8081
+
+### 1. Probar endpoint de test
+GET http://localhost:8081/api/test
+
+### 2. Probar registro de nuevo usuario
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "nuevo_usuario",
+    "correo": "nuevo@ejemplo.com",
+    "contrasena": "password123"
+}
+
+### 3. Probar login (usar credenciales válidas)
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "nuevo_usuario",
+    "contrasena": "password123"
+}
+
+### 4. Probar sensor potenciómetro
+GET http://localhost:8081/api/sensor/potenciometro
+
+### 5. Probar control LED
+POST http://localhost:8081/api/led
+Content-Type: application/json
+
+{
+    "estado": true
+}
+
+### 6. Probar control LED (apagar)
+POST http://localhost:8081/api/led
+Content-Type: application/json
+
+{
+    "estado": false
+}

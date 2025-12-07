@@ -1,0 +1,88 @@
+### Archivo de prueba completo para el sistema ESP32
+### Incluye endpoints para usuarios y datos
+
+### ===== ENDPOINTS DE USUARIOS =====
+
+### 1. Registrar usuario administrador
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "correo": "admin@mechtools.com",
+    "contrasena": "admin123"
+}
+
+### 2. Registrar usuario técnico
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "tecnico01",
+    "correo": "tecnico@mechtools.com",
+    "contrasena": "tec2024!"
+}
+
+### 3. Registrar usuario de prueba
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test_user",
+    "correo": "test@example.com",
+    "contrasena": "testpass"
+}
+
+### ===== ENDPOINTS DE DATOS ESP32 =====
+
+### 4. Enviar datos del ESP32 (requiere usuario existente)
+POST http://localhost:8081/api/datos
+Content-Type: application/json
+
+{
+    "usuario": {
+        "id": 1
+    },
+    "valor": 25,
+    "fecha": "2024-09-27T23:30:00"
+}
+
+### 5. Enviar datos del ESP32 con valor de temperatura
+POST http://localhost:8081/api/datos
+Content-Type: application/json
+
+{
+    "usuario": {
+        "id": 1
+    },
+    "valor": 32,
+    "fecha": "2024-09-27T23:31:00"
+}
+
+### 6. Enviar datos del ESP32 con valor de humedad
+POST http://localhost:8081/api/datos
+Content-Type: application/json
+
+{
+    "usuario": {
+        "id": 2
+    },
+    "valor": 65,
+    "fecha": "2024-09-27T23:32:00"
+}
+
+### ===== CONSULTAS =====
+
+### 7. Obtener todos los datos de un usuario
+GET http://localhost:8081/api/datos/1
+
+### 8. Obtener datos de otro usuario
+GET http://localhost:8081/api/datos/2
+
+### ===== NOTAS IMPORTANTES =====
+### 
+### - Asegúrate de que MySQL esté ejecutándose en el puerto 3306
+### - La base de datos debe llamarse "mechTools"
+### - Los usuarios deben existir antes de enviar datos
+### - El campo "fecha" es opcional, se genera automáticamente si no se envía
+### - Los IDs de usuario deben ser válidos (1, 2, etc.)

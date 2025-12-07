@@ -1,0 +1,34 @@
+### Archivo de prueba para insertar datos de prueba en la tabla usuarios
+### Endpoint: POST /api/usuarios/registro
+
+### Usuario de prueba 1 - Administrador
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "correo": "admin@mechtools.com",
+    "contrasena": "admin123"
+}
+
+### Usuario de prueba 2 - Usuario regular
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "juan_perez",
+    "correo": "juan.perez@email.com",
+    "contrasena": "password123"
+}
+
+### Usuario de prueba 3 - Técnico
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "maria_garcia",
+    "correo": "maria.garcia@empresa.com",
+    "contrasena": "tecnic@2024"
+}
+
+### Usuario de prueba 4 - Desarrollador

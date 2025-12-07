@@ -1,0 +1,77 @@
+### Pruebas del Backend ESP32 - Integración Real
+### Puerto: 8081
+
+### 1. Probar endpoint de test
+GET http://localhost:8081/api/test
+
+### 2. Probar registro de nuevo usuario
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test_esp32",
+    "correo": "test@esp32.com",
+    "contrasena": "password123"
+}
+
+### 3. Probar login
+POST http://localhost:8081/api/usuarios/login
+Content-Type: application/json
+
+{
+    "usuario": "test_esp32",
+    "contrasena": "password123"
+}
+
+### 4. Simular datos del ESP32 (para pruebas)
+POST http://localhost:8081/api/datos
+Content-Type: application/json
+
+{
+    "valor": 75,
+    "usuario": {
+        "id": 1
+    }
+}
+
+### 5. Obtener valor del potenciómetro (desde base de datos)
+GET http://localhost:8081/api/sensor/potenciometro
+
+### 6. Obtener estado actual del LED
+GET http://localhost:8081/api/led
+
+### 7. Encender LED
+POST http://localhost:8081/api/led
+Content-Type: application/json
+
+{
+    "estado": true
+}
+
+### 8. Verificar estado del LED después de encender
+GET http://localhost:8081/api/led
+
+### 9. Apagar LED
+POST http://localhost:8081/api/led
+Content-Type: application/json
+
+{
+    "estado": false
+}
+
+### 10. Verificar estado del LED después de apagar
+GET http://localhost:8081/api/led
+
+### 11. Probar con múltiples datos del ESP32
+POST http://localhost:8081/api/datos
+Content-Type: application/json
+
+{
+    "valor": 45,
+    "usuario": {
+        "id": 1
+    }
+}
+
+### 12. Obtener el valor más reciente del potenciómetro
+GET http://localhost:8081/api/sensor/potenciometro

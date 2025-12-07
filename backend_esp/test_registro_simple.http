@@ -1,0 +1,50 @@
+### Prueba simple de registro de usuario
+### Para diagnosticar el error 500
+
+### 1. Registro básico de usuario
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test_user",
+    "correo": "test@example.com",
+    "contrasena": "password123"
+}
+
+### 2. Registro con datos mínimos
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "correo": "admin@test.com",
+    "contrasena": "admin123"
+}
+
+### 3. Registro sin contraseña (debe fallar con 400)
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test_user2",
+    "correo": "test2@example.com"
+}
+
+### 4. Registro sin usuario (debe fallar con 400)
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "correo": "test3@example.com",
+    "contrasena": "password123"
+}
+
+### 5. Registro sin correo (debe fallar con 400)
+POST http://localhost:8081/api/usuarios/registro
+Content-Type: application/json
+
+{
+    "usuario": "test_user4",
+    "contrasena": "password123"
+}
+

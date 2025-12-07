@@ -1,0 +1,25 @@
+### Diagnóstico del Error 500 - Potenciómetro
+### Puerto: 8081
+
+### 1. Probar endpoint básico (debería funcionar)
+GET http://localhost:8081/api/test
+
+### 2. Probar conexión a base de datos
+GET http://localhost:8081/api/test-db
+
+### 3. Probar endpoint del potenciómetro (el que falla)
+GET http://localhost:8081/api/sensor/potenciometro
+
+### 4. Si la BD está vacía, crear un dato de prueba
+POST http://localhost:8081/api/datos
+Content-Type: application/json
+
+{
+    "valor": 50,
+    "usuario": {
+        "id": 1
+    }
+}
+
+### 5. Probar nuevamente el potenciómetro después de crear datos
+GET http://localhost:8081/api/sensor/potenciometro
